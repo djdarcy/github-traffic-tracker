@@ -457,10 +457,12 @@ jobs:
                 });
                 let runCheckouts = 0;
                 for (const job of jobs.data.jobs) {
-                  const hasCheckout = (job.steps || []).some(s =>
+                  // Count each successful named checkout, not just jobs containing one.
+                  // Failed or unfinished steps do not establish that a clone occurred.
+                  runCheckouts += (job.steps || []).filter(s =>
+                    s.conclusion === 'success' &&
                     /^(Run )?actions\/checkout|^Checkout$/i.test(s.name)
-                  );
-                  if (hasCheckout) runCheckouts++;
+                  ).length;
                 }
                 ciDetail[wfName].runs++;
                 ciDetail[wfName].checkoutsPerRun.push(runCheckouts);

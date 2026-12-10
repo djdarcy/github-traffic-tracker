@@ -5,6 +5,12 @@ All notable changes to GitHub Traffic Tracker will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Fixed
+- Count each successful named checkout step when estimating CI clones, rather
+  than counting each job once; skipped steps no longer contribute (#49).
+
 ## [0.3.11-alpha] - 2026-06-23
 
 Adopt the published `dazzle-preservelib` (L3 of the DazzleLib stack) and drop
